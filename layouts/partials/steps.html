@@ -1,0 +1,17 @@
+{{- $steps := slice
+  "Pick a strategy that fits your life"
+  "Find good areas to invest in"
+  "Get properties under contract"
+  "Analyze the numbers and avoid bad deals"
+  "Work with contractors and understand rehab costs"
+  "Build a plan for long-term income"
+-}}
+<ol class="rw-steps">
+  {{- range $i, $label := $steps }}
+  {{- $n := add $i 1 }}
+  <li class="rw-step">
+    <img class="rw-step-art" src="/images/steps/{{ $n }}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">
+    <h3 class="MuiTypography-h6"><span class="visually-hidden">Step {{ $n }}: </span>{{ $label }}</h3>
+  </li>
+  {{- end }}
+</ol>

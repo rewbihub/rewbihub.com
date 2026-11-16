@@ -1,0 +1,235 @@
+:root {
+
+  --mui-palette-brand-darkWine:      #610D2E;
+  --mui-palette-brand-wineMid:       #813D58;
+  --mui-palette-brand-wineTint:      #DFCFD5;
+  --mui-palette-brand-antiqueBronze: #986822;
+  --mui-palette-brand-warmSand:      #F4C688;
+  --mui-palette-brand-sandTint:      #FBE8CF;
+  --mui-palette-brand-mutedSage:     #8A9484;
+  --mui-palette-brand-deepEspresso:  #3A2B2B;
+  --mui-palette-brand-gray:          #666666;
+  --mui-palette-brand-silver:        #999999;
+  --mui-palette-brand-stoneGray:     #D8D1C7;
+  --mui-palette-brand-softIvory:     #F5F3EF;
+  --mui-palette-brand-white:         #FFFFFF;
+  --mui-palette-brand-black:         #000000;
+
+  --mui-palette-brand-wineTint3:     #C09EAB;
+  --mui-palette-brand-sandTint1:     #F6D1A0;
+  --mui-palette-brand-sandTint4:     #FDF4E7;
+  --mui-palette-brand-sageTint4:     #E8EAE6;
+  --mui-palette-brand-espressoTint2: #898080;
+  --mui-palette-brand-stoneTint1:    #E0DAD2;
+  --mui-palette-brand-stoneTint2:    #E8E3DD;
+  --mui-palette-brand-stoneTint3:    #EFEDE9;
+
+  --mui-palette-brand-goldGradient: linear-gradient(180deg, #F4C688 0%, #986822 100%);
+
+  --mui-palette-common-white: #FFFFFF;
+  --mui-palette-common-black: #000000;
+
+  --mui-palette-primary-main:         var(--mui-palette-brand-darkWine);
+  --mui-palette-primary-light:        var(--mui-palette-brand-wineMid);
+  --mui-palette-primary-dark:         color-mix(in srgb, #610D2E 82%, #000);
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-tint:         var(--mui-palette-brand-wineTint);
+  --mui-palette-primary-tintText:     var(--mui-palette-brand-darkWine);
+
+  --mui-palette-secondary-main:         var(--mui-palette-brand-warmSand);
+  --mui-palette-secondary-light:        var(--mui-palette-brand-sandTint);
+  --mui-palette-secondary-dark:         var(--mui-palette-brand-antiqueBronze);
+  --mui-palette-secondary-contrastText: var(--mui-palette-brand-darkWine);
+  --mui-palette-secondary-darkContrastText: #FFFFFF;
+  --mui-palette-secondary-tint:         var(--mui-palette-brand-sandTint);
+  --mui-palette-secondary-tintText:     var(--mui-palette-brand-deepEspresso);
+
+  --mui-palette-error-main:         #B3261E;
+  --mui-palette-error-light:        #FCE8E6;
+  --mui-palette-error-dark:         #601410;
+  --mui-palette-error-contrastText: #FFFFFF;
+  --mui-palette-success-main:         #27725A;
+  --mui-palette-success-light:        #E3F1EC;
+  --mui-palette-success-dark:         #133A2E;
+  --mui-palette-success-contrastText: #FFFFFF;
+
+  --mui-palette-text-primary:   var(--mui-palette-brand-deepEspresso);
+  --mui-palette-text-secondary: #615555;
+  --mui-palette-text-disabled:  var(--mui-palette-brand-silver);
+
+  --mui-palette-background-default: var(--mui-palette-brand-softIvory);
+  --mui-palette-background-paper:   var(--mui-palette-brand-white);
+  --mui-palette-background-alt:     var(--mui-palette-brand-stoneTint3);
+  --mui-palette-surface-2: #F7F6F4;
+  --mui-palette-surface-3: var(--mui-palette-brand-stoneTint3);
+  --mui-palette-surface-4: var(--mui-palette-brand-stoneTint2);
+
+  --mui-palette-divider:     var(--mui-palette-brand-stoneGray);
+
+  --mui-palette-outline:     var(--mui-palette-brand-espressoTint2);
+
+  --mui-palette-action-active:   rgba(58, 43, 43, 0.56);
+  --mui-palette-action-hover:    rgba(97, 13, 46, 0.06);
+  --mui-palette-action-selected: rgba(97, 13, 46, 0.10);
+  --mui-palette-action-focus:    rgba(97, 13, 46, 0.12);
+  --mui-palette-action-disabled: rgba(58, 43, 43, 0.38);
+  --mui-palette-action-disabledBackground: rgba(58, 43, 43, 0.12);
+
+  --mui-palette-accent:   var(--mui-palette-brand-darkWine);
+
+  --mui-palette-Backdrop-bg: rgba(58, 43, 43, 0.5);
+  --mui-palette-AppBar-bg:   var(--mui-palette-brand-darkWine);
+  --mui-palette-AppBar-text: #FFFFFF;
+  --mui-palette-Footer-bg:   var(--mui-palette-brand-darkWine);
+
+  --mui-palette-Chip-defaultBg:   var(--mui-palette-brand-sageTint4);
+  --mui-palette-Chip-defaultText: var(--mui-palette-brand-deepEspresso);
+
+  --mui-palette-onImage-text:   #FFFFFF;
+  --mui-palette-onImage-accent: var(--mui-palette-brand-warmSand);
+
+  --mui-shape-borderRadius: 8px;
+  --mui-shape-radiusSm:     6px;
+  --mui-shape-radiusLg:     12px;
+  --mui-shape-radiusXl:     16px;
+
+  --mui-spacing: 8px;
+
+  --mui-shadow-u: rgba(97, 13, 46, 0.10);
+  --mui-shadow-p: rgba(97, 13, 46, 0.07);
+  --mui-shadow-a: rgba(97, 13, 46, 0.06);
+  --mui-shadows-0: none;
+  --mui-shadows-1: 0px 2px 1px -1px var(--mui-shadow-u), 0px 1px 1px 0px var(--mui-shadow-p), 0px 1px 3px 0px var(--mui-shadow-a);
+  --mui-shadows-2: 0px 3px 1px -2px var(--mui-shadow-u), 0px 2px 2px 0px var(--mui-shadow-p), 0px 1px 5px 0px var(--mui-shadow-a);
+  --mui-shadows-3: 0px 3px 3px -2px var(--mui-shadow-u), 0px 3px 4px 0px var(--mui-shadow-p), 0px 1px 8px 0px var(--mui-shadow-a);
+  --mui-shadows-4: 0px 2px 4px -1px var(--mui-shadow-u), 0px 4px 5px 0px var(--mui-shadow-p), 0px 1px 10px 0px var(--mui-shadow-a);
+  --mui-shadows-6: 0px 3px 5px -1px var(--mui-shadow-u), 0px 6px 10px 0px var(--mui-shadow-p), 0px 1px 18px 0px var(--mui-shadow-a);
+  --mui-shadows-8: 0px 5px 5px -3px var(--mui-shadow-u), 0px 8px 10px 1px var(--mui-shadow-p), 0px 3px 14px 2px var(--mui-shadow-a);
+  --mui-shadows-12: 0px 7px 8px -4px var(--mui-shadow-u), 0px 12px 17px 2px var(--mui-shadow-p), 0px 5px 22px 4px var(--mui-shadow-a);
+  --mui-shadows-16: 0px 8px 10px -5px var(--mui-shadow-u), 0px 16px 24px 2px var(--mui-shadow-p), 0px 6px 30px 5px var(--mui-shadow-a);
+  --mui-shadows-24: 0px 11px 15px -7px var(--mui-shadow-u), 0px 24px 38px 3px var(--mui-shadow-p), 0px 9px 46px 8px var(--mui-shadow-a);
+
+  --mui-overlays-1: none;
+  --mui-overlays-2: none;
+  --mui-overlays-4: none;
+  --mui-overlays-8: none;
+  --mui-overlays-24: none;
+
+  --mui-font-family-display: "Cormorant Garamond", "Playfair Display", "Times New Roman", serif;
+  --mui-font-family-body:    "Inter", "Roboto", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+
+  --mui-font-h1: 500 clamp(3rem, 5vw + 1rem, 4.5rem)/1.04 var(--mui-font-family-display);
+  --mui-font-h2: 500 clamp(2.5rem, 4vw + 0.75rem, 3.5rem)/1.08 var(--mui-font-family-display);
+  --mui-font-h3: 500 clamp(1.875rem, 1.6vw + 1.1rem, 2.5rem)/1.12 var(--mui-font-family-display);
+  --mui-font-h4: 600 clamp(1.625rem, 1.5vw + 1rem, 2rem)/1.2 var(--mui-font-family-display);
+  --mui-font-h5: 600 1.5rem/1.24 var(--mui-font-family-display);
+  --mui-font-h6: 600 1.1875rem/1.35 var(--mui-font-family-body);
+  --mui-font-subtitle1: 600 1rem/1.5 var(--mui-font-family-body);
+  --mui-font-subtitle2: 600 0.875rem/1.45 var(--mui-font-family-body);
+  --mui-font-body1: 400 1.0625rem/1.6 var(--mui-font-family-body);
+  --mui-font-body2: 400 0.9375rem/1.6 var(--mui-font-family-body);
+  --mui-font-button: 600 0.9375rem/1.5 var(--mui-font-family-body);
+  --mui-font-caption: 400 0.8125rem/1.5 var(--mui-font-family-body);
+  --mui-font-overline: 600 0.75rem/1.6 var(--mui-font-family-body);
+
+  --mui-zIndex-fab: 1050;
+  --mui-zIndex-appBar: 1100;
+  --mui-zIndex-drawer: 1200;
+  --mui-zIndex-modal: 1300;
+  --mui-zIndex-snackbar: 1400;
+
+  --mui-transitions-easing-easeInOut: cubic-bezier(0.4, 0, 0.2, 1);
+  --mui-transitions-easing-easeOut:   cubic-bezier(0, 0, 0.2, 1);
+  --mui-transitions-easing-easeIn:    cubic-bezier(0.4, 0, 1, 1);
+  --mui-transitions-easing-sharp:     cubic-bezier(0.4, 0, 0.6, 1);
+  --mui-transitions-duration-shortest: 150ms;
+  --mui-transitions-duration-shorter:  200ms;
+  --mui-transitions-duration-short:    250ms;
+  --mui-transitions-duration-standard: 300ms;
+  --mui-transitions-duration-enteringScreen: 225ms;
+  --mui-transitions-duration-leavingScreen:  195ms;
+
+  --rw-appbar-h: 72px;
+  --rw-container-lg: 1200px;
+  --rw-container-md: 900px;
+  --rw-container-sm: 720px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --mui-palette-primary-main:         var(--mui-palette-brand-wineTint3);
+  --mui-palette-primary-light:        var(--mui-palette-brand-wineTint);
+  --mui-palette-primary-dark:         var(--mui-palette-brand-wineMid);
+  --mui-palette-primary-contrastText: var(--mui-palette-brand-deepEspresso);
+  --mui-palette-primary-tint:         color-mix(in srgb, #610D2E 55%, #000);
+  --mui-palette-primary-tintText:     var(--mui-palette-brand-wineTint);
+
+  --mui-palette-secondary-main:         var(--mui-palette-brand-warmSand);
+  --mui-palette-secondary-light:        var(--mui-palette-brand-sandTint);
+  --mui-palette-secondary-dark:         var(--mui-palette-brand-sandTint1);
+  --mui-palette-secondary-contrastText: var(--mui-palette-brand-darkWine);
+  --mui-palette-secondary-darkContrastText: var(--mui-palette-brand-darkWine);
+  --mui-palette-secondary-tint:         color-mix(in srgb, #986822 35%, #000);
+  --mui-palette-secondary-tintText:     var(--mui-palette-brand-sandTint);
+
+  --mui-palette-error-main:         #F2B8B5;
+  --mui-palette-error-light:        #3B1312;
+  --mui-palette-error-dark:         #F9DEDC;
+  --mui-palette-error-contrastText: #601410;
+  --mui-palette-success-main:         #8FD3B8;
+  --mui-palette-success-light:        #0F2A21;
+  --mui-palette-success-dark:         #C9EBDD;
+  --mui-palette-success-contrastText: #0F2A21;
+
+  --mui-palette-text-primary:   #EDE8E1;
+  --mui-palette-text-secondary: #C9C0B5;
+  --mui-palette-text-disabled:  var(--mui-palette-brand-espressoTint2);
+
+  --mui-palette-background-default: #17110F;
+  --mui-palette-background-paper:   #221A19;
+  --mui-palette-background-alt:     #1C1514;
+  --mui-palette-surface-2: #261D1C;
+  --mui-palette-surface-3: #2C2221;
+  --mui-palette-surface-4: #352A29;
+
+  --mui-palette-divider: color-mix(in srgb, #D8D1C7 24%, transparent);
+  --mui-palette-outline: color-mix(in srgb, #D8D1C7 50%, transparent);
+
+  --mui-palette-action-active:   rgba(245, 243, 239, 0.7);
+  --mui-palette-action-hover:    rgba(245, 243, 239, 0.08);
+  --mui-palette-action-selected: rgba(245, 243, 239, 0.14);
+  --mui-palette-action-focus:    rgba(245, 243, 239, 0.14);
+  --mui-palette-action-disabled: rgba(245, 243, 239, 0.38);
+  --mui-palette-action-disabledBackground: rgba(245, 243, 239, 0.12);
+
+  --mui-palette-accent: var(--mui-palette-brand-warmSand);
+
+  --mui-palette-Backdrop-bg: rgba(0, 0, 0, 0.72);
+  --mui-palette-AppBar-bg:   color-mix(in srgb, #610D2E 55%, #000);
+  --mui-palette-Footer-bg:   color-mix(in srgb, #610D2E 55%, #000);
+
+  --mui-palette-Chip-defaultBg:   color-mix(in srgb, #8A9484 22%, #000);
+  --mui-palette-Chip-defaultText: var(--mui-palette-brand-sageTint4);
+
+  --mui-shadow-u: rgba(0, 0, 0, 0.4);
+  --mui-shadow-p: rgba(0, 0, 0, 0.28);
+  --mui-shadow-a: rgba(0, 0, 0, 0.24);
+
+  --mui-overlays-1:  linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04));
+  --mui-overlays-2:  linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06));
+  --mui-overlays-4:  linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
+  --mui-overlays-8:  linear-gradient(rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.10));
+  --mui-overlays-24: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mui-transitions-duration-shortest: 0ms;
+    --mui-transitions-duration-shorter:  0ms;
+    --mui-transitions-duration-short:    0ms;
+    --mui-transitions-duration-standard: 0ms;
+    --mui-transitions-duration-enteringScreen: 0ms;
+    --mui-transitions-duration-leavingScreen:  0ms;
+  }
+}

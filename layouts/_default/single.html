@@ -1,0 +1,15 @@
+{{ define "main" }}
+
+{{ partial "page-hero.html" (dict
+  "title" (.Title | htmlEscape)
+  "lede" (.Description | default "" | htmlEscape)) }}
+
+<section class="rw-section">
+  <article class="MuiContainer-root MuiContainer-maxWidthSm">
+    <div class="rw-prose">
+      {{ .Content }}
+    </div>
+  </article>
+</section>
+
+{{ end }}

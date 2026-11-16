@@ -1,0 +1,169 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/cormorant/CormorantGaramond-Medium.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/cormorant/CormorantGaramond-MediumItalic.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/cormorant/CormorantGaramond-SemiBold.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/inter/Inter-Regular.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/inter/Inter-Italic.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/inter/Inter-Medium.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/inter/Inter-SemiBold.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("{{ (resources.Get "fonts/inter/Inter-Bold.woff2" | fingerprint).RelPermalink }}") format("woff2");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--rw-appbar-h) + 16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+
+body {
+  font: var(--mui-font-body1);
+  letter-spacing: 0.005em;
+  color: var(--mui-palette-text-primary);
+  background-color: var(--mui-palette-background-default);
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+
+strong, b { font-weight: 600; }
+em { font-style: italic; }
+img, svg, picture, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+dl, dd { margin: 0; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; font-feature-settings: "lnum"; }
+p { text-wrap: pretty; }
+[hidden] { display: none !important; }
+
+::selection {
+  background: var(--mui-palette-secondary-tint);
+  color: var(--mui-palette-secondary-tintText);
+}
+
+html.body-no-scroll,
+.body-no-scroll { overflow: hidden; }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--mui-palette-accent);
+  outline-offset: 2px;
+}
+
+.MuiTypography-h1 { font: var(--mui-font-h1); letter-spacing: -0.02em; }
+.MuiTypography-h2 { font: var(--mui-font-h2); letter-spacing: -0.015em; }
+.MuiTypography-h3 { font: var(--mui-font-h3); letter-spacing: -0.01em; }
+.MuiTypography-h4 { font: var(--mui-font-h4); letter-spacing: -0.005em; }
+.MuiTypography-h5 { font: var(--mui-font-h5); }
+.MuiTypography-h6 { font: var(--mui-font-h6); letter-spacing: 0; }
+.MuiTypography-subtitle1 { font: var(--mui-font-subtitle1); letter-spacing: 0.01em; }
+.MuiTypography-subtitle2 { font: var(--mui-font-subtitle2); letter-spacing: 0.01em; }
+.MuiTypography-body1 { font: var(--mui-font-body1); letter-spacing: 0.005em; }
+.MuiTypography-body2 { font: var(--mui-font-body2); letter-spacing: 0.01em; }
+.MuiTypography-caption { font: var(--mui-font-caption); letter-spacing: 0.02em; }
+.MuiTypography-overline {
+  font: var(--mui-font-overline);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.MuiTypography-gutterBottom { margin-bottom: 0.35em; }
+.MuiTypography-paragraph { margin-bottom: calc(var(--mui-spacing) * 2); }
+.MuiTypography-colorTextSecondary { color: var(--mui-palette-text-secondary); }
+.MuiTypography-colorPrimary { color: var(--mui-palette-accent); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: calc(var(--mui-zIndex-appBar) + 1);
+  padding: 12px 16px;
+  border-radius: var(--mui-shape-radiusSm);
+  background: var(--mui-palette-secondary-main);
+  color: var(--mui-palette-secondary-contrastText);
+  font: var(--mui-font-button);
+
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  padding: 12px 16px;
+  clip-path: none;
+  outline-color: var(--mui-palette-brand-warmSand);
+}

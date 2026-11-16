@@ -1,0 +1,144 @@
+{{ define "main" }}
+
+{{/* hero */}}
+{{ partial "page-hero.html" (dict "title" "Workshops, webinars, and live sessions") }}
+
+{{/* data */}}
+{{ $now := now }}
+{{ $today := $now.Format "2006-01-02" }}
+{{ $raw := hugo.Data.events }}
+{{ $list := slice }}
+{{ if reflect.IsSlice $raw }}
+  {{ $list = $raw }}
+{{ else if reflect.IsMap $raw }}
+  {{ range $k, $v := $raw }}{{ $list = $list | append $v }}{{ end }}
+{{ end }}
+{{ $upcoming := where $list "date" ">=" $today }}
+{{ $upcoming = sort $upcoming "date" "asc" }}
+{{ $past := where $list "date" "<" $today }}
+{{ $past = sort $past "date" "desc" }}
+{{ $past = first 12 $past }}
+
+{{/* upcoming */}}
+<section class="rw-section rw-section--flush-top">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+
+    {{ if and $upcoming (gt (len $upcoming) 0) }}
+      {{ partial "section-head.html" (dict "title" "Upcoming events") }}
+
+      <ul class="rw-event-list">
+        {{ range $i, $e := $upcoming }}
+          {{ $d := time .date }}
+
+          <li>
+            <article class="MuiPaper-root MuiPaper-elevation2 MuiCard-root rw-event-card">
+              <div class="rw-event-media">
+                {{ if .flyer }}
+                  <img src="{{ .flyer }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                {{ else }}
+                  <img src="{{ $.Site.Params.eventPopupImage }}" alt="" loading="lazy" decoding="async">
+                {{ end }}
+              </div>
+              <div class="MuiCardContent-root rw-event-body">
+                <p class="MuiTypography-subtitle1 rw-event-date">{{ dateFormat "January 2, 2006" $d }}</p>
+
+                <ul class="MuiStack-root MuiStack-row MuiStack-gap1" aria-label="Event details">
+                  {{ with .event_type }}<li class="MuiChip-root MuiChip-filled">{{ . }}</li>{{ end }}
+                  {{ if eq .format "in_person" }}<li class="MuiChip-root MuiChip-filled">In Person</li>
+                  {{ else if eq .format "virtual" }}<li class="MuiChip-root MuiChip-filled">Virtual</li>
+                  {{ else if eq .format "hybrid" }}<li class="MuiChip-root MuiChip-filled">Hybrid</li>{{ end }}
+                </ul>
+
+                <h3 class="MuiTypography-h4">{{ .title }}</h3>
+
+                <ul class="MuiList-root MuiList-dense rw-event-info">
+                  {{ with .start_time }}
+                    {{ $start := dateFormat "3:04 PM" (time (printf "2026-01-01T%s:00" .)) }}
+                    {{ $end := "" }}
+                    {{ with $e.end_time }}{{ $end = dateFormat "3:04 PM" (time (printf "2026-01-01T%s:00" .)) }}{{ end }}
+                    <li class="MuiListItem-root">
+                      <span class="MuiListItemIcon-root">{{ partial "mui/icon.html" (dict "name" "AccessTime" "size" "small") }}</span>
+                      <span class="MuiListItemText-root MuiTypography-body2">{{ $start }}{{ with $end }} to {{ . }}{{ end }}{{ with $e.timezone }} &middot; {{ index (dict "America/Chicago" "CT" "America/New_York" "ET" "America/Denver" "MT" "America/Phoenix" "MT" "America/Los_Angeles" "PT") . | default . }}{{ end }}</span>
+                    </li>
+                  {{ end }}
+                  {{ if or .location (eq .format "virtual") }}
+                    <li class="MuiListItem-root">
+                      <span class="MuiListItemIcon-root">{{ partial "mui/icon.html" (dict "name" "Place" "size" "small") }}</span>
+                      <span class="MuiListItemText-root MuiTypography-body2">
+                        {{ if eq .format "virtual" }}{{ if .location }}{{ .location }}{{ else }}Online{{ end }}
+                        {{ else if eq .format "hybrid" }}{{ with .location }}{{ . }} &middot; {{ end }}Hybrid
+                        {{ else }}{{ with .location }}{{ . }}{{ end }}{{ end }}
+                      </span>
+                    </li>
+                  {{ end }}
+                  {{ with .capacity }}
+                    <li class="MuiListItem-root">
+                      <span class="MuiListItemIcon-root">{{ partial "mui/icon.html" (dict "name" "People" "size" "small") }}</span>
+                      <span class="MuiListItemText-root MuiTypography-body2">Limited to {{ . }} {{ if eq . 1 }}seat{{ else }}seats{{ end }}</span>
+                    </li>
+                  {{ end }}
+                </ul>
+
+                {{ with .description }}<p class="MuiTypography-body1">{{ . }}</p>{{ end }}
+
+                <div class="MuiCardActions-root rw-event-actions">
+                  {{ with .registration_url }}
+                    <a href="{{ . }}" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeLarge" target="_blank" rel="noopener noreferrer">Reserve your seat{{ partial "mui/icon.html" (dict "name" "OpenInNew" "class" "MuiButton-endIcon") }}<span class="visually-hidden"> (opens in new window)</span></a>
+                  {{ else }}
+                    <a href="/contact/?intent=events" class="MuiButton-root MuiButton-outlined MuiButton-sizeLarge">Get notified</a>
+                  {{ end }}
+                </div>
+              </div>
+            </article>
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <div class="rw-empty">
+        <p class="MuiTypography-h5">No upcoming events scheduled.</p>
+        <p class="MuiTypography-body1">Send us a message and we&rsquo;ll let you know when the next one is announced.</p>
+        <a href="/contact/?intent=events" class="MuiButton-root MuiButton-outlined">Get notified</a>
+      </div>
+    {{ end }}
+
+  </div>
+</section>
+
+{{/* past */}}
+{{ if $past }}
+<section class="rw-section rw-section--alt">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict "title" "Past events") }}
+    <ul class="MuiGrid-container">
+      {{ range $past }}
+        {{ $d := time .date }}
+        {{ $title := .title }}
+        {{ $recap := .recap_url }}
+        <li class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6 MuiGrid-grid-md-4">
+          <article class="rw-past-card">
+            <div class="rw-past-media">
+              {{ if .flyer }}
+                <img src="{{ .flyer }}" alt="" loading="lazy" decoding="async">
+              {{ else }}
+                <img src="{{ $.Site.Params.eventPopupImage }}" alt="" loading="lazy" decoding="async">
+              {{ end }}
+            </div>
+            <div class="MuiCardContent-root">
+              <p class="MuiTypography-body2 MuiTypography-colorTextSecondary">{{ dateFormat "January 2, 2006" $d }}{{ with .tags }}{{ range . }} &middot; {{ . }}{{ end }}{{ end }}</p>
+              <h3 class="MuiTypography-h6 rw-past-title">
+                {{ if $recap }}<a href="{{ $recap }}" target="_blank" rel="noopener noreferrer">{{ $title }}<span class="visually-hidden"> (opens in new window)</span></a>
+                {{ else }}{{ $title }}{{ end }}
+              </h3>
+              {{ if $recap }}
+                <a href="{{ $recap }}" target="_blank" rel="noopener noreferrer" class="MuiButton-root MuiButton-text MuiButton-sizeSmall rw-past-link">Watch recap{{ partial "mui/icon.html" (dict "name" "PlayCircle" "class" "MuiButton-endIcon") }}<span class="visually-hidden"> (opens in new window)</span></a>
+              {{ end }}
+            </div>
+          </article>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

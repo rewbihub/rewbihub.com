@@ -1,0 +1,91 @@
+{{ define "main" }}
+
+{{/* hero */}}
+{{ partial "page-hero.html" (dict
+  "title" "A real estate course you can finish"
+  "lede" "Work through the lessons at your own pace, with real people to help and tools you&rsquo;ll keep using after the course ends."
+  "actions" (slice (dict "href" "/contact/" "label" "Apply Now") (dict "href" "#modules" "label" "See the modules" "variant" "outlined"))) }}
+
+{{/* modules */}}
+<section class="rw-section rw-section--flush-top" id="modules">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict
+      "title" "Four modules that build on each other"
+      "lede" "Start with the basics and finish with a portfolio plan you can act on.") }}
+
+    {{- $modules := slice
+      (dict "t" "Real Estate 101"
+            "d" "Learn the words, the process, and how a deal fits together. We start from zero with the terms, how markets move, and how deals are structured, so everything after this has a solid base."
+            "b" (slice "How real estate makes money, and how it loses money" "What buyers, sellers, agents, attorneys, and lenders each do" "Reading MLS listings (the database agents use to list homes), public records, and tax data" "The mistakes that wipe out first-time investors"))
+      (dict "t" "Property Analysis &amp; Comps"
+            "d" "Size up any property, run the numbers, and decide whether a deal is worth chasing without leaning on a realtor or a gut feeling. Most courses stay vague here. This one gets specific."
+            "b" (slice "The spreadsheet Farrah uses on every deal" "Running comps, which means comparing recent sales nearby, in any market, even one you&rsquo;ve never visited" "Estimating repair costs before a contractor walks the property" "Cap rate, cash-on-cash return, and IRR: what each one tells you about a deal"))
+      (dict "t" "Portfolio Strategy"
+            "d" "Long-term, mid-term, short-term, and hybrid rentals each work in different conditions. You&rsquo;ll pick the one that suits your goals, your market, and how much risk you&rsquo;re comfortable with, then build around it."
+            "b" (slice "Choosing between long-term, mid-term, and short-term rentals, or house hacking (living in one unit and renting out the rest)" "Ways to pay for a deal: regular mortgages, DSCR loans (approved on the property&rsquo;s rent instead of your salary), hard money, and partners" "Growing a portfolio without burning yourself out" "The basics of LLCs and holding companies, and how they affect your taxes"))
+      (dict "t" "Financial Freedom Planning"
+            "d" "Real estate is how you get somewhere, so this module plans the somewhere. You&rsquo;ll turn your properties into a retirement timeline, a target income, and a plan that fits the life you have."
+            "b" (slice "Working out your freedom number, the monthly income you need to stop relying on a paycheck" "A 5 to 15 year plan for buying properties" "Insurance, estate planning, and protecting what you build" "Mindset work, which most courses skip and which matters more than people expect"))
+    }}
+    <ol class="rw-module-list">
+      {{- range $i, $m := $modules }}
+      <li class="rw-module-detail" id="module-{{ add $i 1 }}">
+        <span class="rw-module-detail-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <div class="rw-module-detail-body">
+          <h3 class="MuiTypography-h4"><span class="visually-hidden">Module {{ add $i 1 }}: </span>{{ $m.t | safeHTML }}</h3>
+          <p class="MuiTypography-body1">{{ $m.d | safeHTML }}</p>
+          <ul class="MuiList-root MuiList-dense">
+            {{- range $m.b }}
+            <li class="MuiListItem-root">
+              <span class="MuiListItemIcon-root">{{ partial "mui/icon.html" (dict "name" "CheckCircle" "size" "small" "color" "secondary") }}</span>
+              <span class="MuiListItemText-root MuiTypography-body1">{{ . | safeHTML }}</span>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+{{/* steps */}}
+<section class="rw-section">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict "title" "The six steps you&rsquo;ll work through") }}
+    {{ partial "steps.html" . }}
+  </div>
+</section>
+
+{{/* included */}}
+<section class="rw-section rw-section--alt">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict "title" "What comes with the course") }}
+    {{- $included := slice
+      (dict "t" "Video lessons at your own pace" "d" "Each module is split into short videos of 5 to 15 minutes. Watch when it suits you and rewatch whenever you like.")
+      (dict "t" "Deal analysis spreadsheets" "d" "The same spreadsheets Farrah uses on real properties. Copy them, adjust them, and use them on your own deals.")
+      (dict "t" "Live check-ins and office hours" "d" "Bring questions about real properties and get answers from someone who has done this more than 100 times.")
+      (dict "t" "Templates and worksheets" "d" "Letters of intent, offer templates, and due diligence checklists for the paperwork side of a deal.")
+      (dict "t" "A private student community" "d" "Other students on the same path, for sharing deals, comparing notes, and building your network.")
+      (dict "t" "Lifetime access to updates" "d" "When the market changes, the course gets updated, and you keep every update at no extra cost.")
+    }}
+    <ul class="rw-text-grid rw-text-grid--3">
+      {{- range $included }}
+      <li>
+        <h3 class="MuiTypography-h6">{{ .t | safeHTML }}</h3>
+        <p class="MuiTypography-body1">{{ .d | safeHTML }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{/* cta */}}
+{{ partial "cta-band.html" (dict
+  "id" "course-cta"
+  "anchor" "apply"
+  "title" "Apply for the next cohort"
+  "sub" "We take a limited number of students each season so everyone gets real support. Tell us about your goals and we&rsquo;ll let you know if it&rsquo;s a fit."
+  "actions" (slice (dict "href" "/contact/" "label" "Apply Now"))) }}
+
+{{ end }}

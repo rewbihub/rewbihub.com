@@ -1,0 +1,147 @@
+{{ define "main" }}
+
+{{/* hero */}}
+<section class="rw-hero">
+  <div class="rw-hero-bg" aria-hidden="true">
+    <picture>
+      <source srcset="/images/hero-skyline-mobile.webp" media="(max-width: 768px)" type="image/webp">
+      <source srcset="/images/hero-skyline-mobile.jpg"  media="(max-width: 768px)" type="image/jpeg">
+      <source srcset="/images/hero-skyline.webp" type="image/webp">
+      <img src="/images/hero-skyline.jpg" alt="" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="rw-hero-scrim"></div>
+  </div>
+  <div class="MuiContainer-root MuiContainer-maxWidthLg rw-hero-container">
+    <div class="rw-hero-inner">
+      <h1 class="MuiTypography-h1 rw-hero-title">Build wealth that&nbsp;lasts.</h1>
+      <p class="MuiTypography-body1 rw-hero-sub">A clear, step-by-step way to start investing in real estate. It&rsquo;s built for people with no experience and no license who don&rsquo;t know where to begin.</p>
+      <div class="MuiStack-root MuiStack-row rw-hero-actions">
+        <a href="{{ .Site.Params.applyUrl }}" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeLarge">Apply Now</a>
+        <a href="#course" class="MuiButton-root MuiButton-outlined MuiButton-colorInherit MuiButton-sizeLarge">See the course</a>
+      </div>
+      <p class="MuiTypography-body2 rw-hero-meta">Taught by <a href="/about-farrah" class="rw-hero-meta-link">Farrah Ali</a> &middot; WSJ best-selling author &middot; 100+ properties transacted</p>
+    </div>
+  </div>
+</section>
+
+{{/* instructor */}}
+<section class="rw-band rw-band--default" id="farrah">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="MuiGrid-container MuiGrid-spacing-6 rw-instructor">
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-5">
+        <figure class="rw-portrait">
+          <img src="/images/farrah/headshot.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-7 rw-instructor-body">
+        <h2 class="MuiTypography-h3">Meet your instructor, Farrah&nbsp;Ali</h2>
+        <p class="MuiTypography-body1">Farrah is a Wall Street Journal best-selling author and a working real estate investor. She started investing while raising two kids on her own and working full time in insurance, and the properties she bought over the years let her retire from that corporate job.</p>
+        <p class="MuiTypography-body1">Her book, <em>Diaries of a Female Real Estate Investor</em>, is for people who don&rsquo;t picture themselves as investors yet. The course teaches the same steps she used herself.</p>
+        <a href="/about-farrah" class="MuiLink-root rw-text-link">Read her story{{ partial "mui/icon.html" (dict "name" "ArrowForward" "size" "small") }}</a>
+
+        {{- $pods := slice
+          (dict "img" "podcast-1" "source" "Straight Up Chicago Investor" "title" "How a Single Mom Created a Real Estate Empire Across Chicagoland")
+          (dict "img" "podcast-2" "source" "Farrah Ali Podcast" "title" "Real Estate Investing Educational Segments")
+        }}
+        <div class="rw-featured">
+          <h3 class="MuiTypography-subtitle2 MuiTypography-colorTextSecondary">On podcasts</h3>
+          <ul class="rw-media-list">
+            {{- range $pods }}
+            <li class="rw-media-row">
+              <img src="/images/podcasts/{{ .img }}.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+              <span class="rw-media-row-text">
+                <span class="MuiTypography-body2 MuiTypography-colorTextSecondary">{{ .source }}</span>
+                <span class="MuiTypography-subtitle1">{{ .title }}</span>
+              </span>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* steps */}}
+<section class="rw-band rw-band--default" id="course">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict
+      "id" "how-it-works"
+      "title" "A course that gets you started"
+      "lede" "You&rsquo;ll go through each real step of a deal: sizing it up, running comps, making an offer, and finding the money to fund it.") }}
+    {{ partial "steps.html" . }}
+
+    {{/* modules */}}
+    <div class="rw-subsection">
+      <header class="rw-subsection-head">
+        <h3 class="MuiTypography-h4">What you&rsquo;ll learn</h3>
+        <p class="MuiTypography-body1 rw-section-lede">Four modules take you from the basics to a long-term plan for your money.</p>
+      </header>
+      {{- $modules := slice
+        (dict "title" "Real Estate 101"            "desc" "The words, the process, and how a deal fits together, explained from the beginning.")
+        (dict "title" "Property Analysis &amp; Comps" "desc" "Run the numbers on a deal and estimate repair costs, with or without a realtor.")
+        (dict "title" "Portfolio Strategy"        "desc" "Long-term, mid-term, and short-term rentals, and how to pick the one that suits you.")
+        (dict "title" "Financial Freedom Planning" "desc" "Work out the income you need to replace and map out how you&rsquo;ll get there.")
+      }}
+      <ol class="rw-module-index">
+        {{- range $i, $m := $modules }}
+        <li>
+          <span class="rw-module-index-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <h4 class="MuiTypography-h5">{{ $m.title | safeHTML }}</h4>
+          <p class="MuiTypography-body1">{{ $m.desc | safeHTML }}</p>
+        </li>
+        {{- end }}
+      </ol>
+      <a href="/course#modules" class="MuiLink-root rw-text-link">See the full curriculum{{ partial "mui/icon.html" (dict "name" "ArrowForward" "size" "small") }}</a>
+    </div>
+  </div>
+</section>
+
+{{/* gallery */}}
+<section class="rw-band rw-band--warm">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict
+      "title" "Renovation projects"
+      "lede" "Before and after photos of homes Farrah&rsquo;s team bought and fixed up, then kept as rentals or sold.") }}
+    <ul class="rw-image-list">
+      {{- range seq 6 }}
+      <li class="rw-image-list-item"><img src="/images/renovations/{{ . }}.webp" alt="Renovation project {{ . }}, before and after" width="800" height="400" loading="lazy" decoding="async"></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{/* faq */}}
+<section class="rw-band rw-band--default">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict "title" "Common questions") }}
+    {{- $faq := slice
+      (dict "q" "Why can&rsquo;t I just buy the course now?" "a" "The course isn&rsquo;t right for everyone, so we start with a short application about your goals, your schedule, and where you are now. If it looks like a good match, we&rsquo;ll walk you through the next steps.")
+      (dict "q" "How much does the course cost?" "a" "Pricing depends on which program option fits your goals, so we go over it with you on a call after you apply. The call is there to see whether the course is right for you, and you&rsquo;re under no obligation to sign up.")
+      (dict "q" "Are results guaranteed?" "a" "No. How you do depends on your market, your money, and the work you put in, so nobody can promise an outcome. What you get is a clear system and real people to ask when you&rsquo;re stuck.")
+      (dict "q" "How does the course work?" "a" "You watch the lessons at your own pace. Along the way you get check-ins with the team, plus worksheets and calculators to use on real deals.")
+    }}
+    <div class="rw-faq">
+      {{- range $faq }}
+      <details class="MuiAccordion-root rw-faq-item">
+        <summary class="MuiAccordionSummary-root">
+          <span class="MuiAccordionSummary-content MuiTypography-h6">{{ .q | safeHTML }}</span>
+          <span class="MuiAccordionSummary-expandIconWrapper">{{ partial "mui/icon.html" (dict "name" "ExpandMore") }}</span>
+        </summary>
+        <div class="MuiAccordionDetails-root">
+          <p class="MuiTypography-body1">{{ .a | safeHTML }}</p>
+        </div>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* apply */}}
+{{ partial "cta-band.html" (dict
+  "id" "apply-cta"
+  "title" "Ready to start?"
+  "sub" "Tell us about your goals and we&rsquo;ll let you know if the course is a good fit."
+  "actions" (slice (dict "href" "/contact/" "label" "Apply Now"))) }}
+
+{{ end }}

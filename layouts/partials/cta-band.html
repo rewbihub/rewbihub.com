@@ -1,0 +1,19 @@
+<section class="rw-cta"{{ with .anchor }} id="{{ . }}"{{ end }} aria-labelledby="{{ .id }}-heading">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg rw-cta-inner">
+    <div class="rw-cta-body">
+      <h2 class="MuiTypography-h3 rw-cta-title" id="{{ .id }}-heading">{{ .title | safeHTML }}</h2>
+      {{- with .sub }}
+      <p class="MuiTypography-body1 rw-cta-sub">{{ . | safeHTML }}</p>
+      {{- end }}
+    </div>
+    <div class="MuiStack-root MuiStack-row rw-cta-actions">
+      {{- range .actions }}
+      {{- if eq .variant "outlined" }}
+      <a href="{{ .href }}" class="MuiButton-root MuiButton-outlined MuiButton-colorInherit MuiButton-sizeLarge">{{ .label }}</a>
+      {{- else }}
+      <a href="{{ .href }}" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeLarge">{{ .label }}</a>
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</section>

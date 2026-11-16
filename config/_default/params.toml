@@ -1,0 +1,26 @@
+description = "Build wealth through real estate. A clear, step-by-step course taught by Farrah Ali, a WSJ best-selling author and investor with 100+ properties transacted."
+author = "Real Estate & Wealth Building Institute"
+contactEmail = "info@rewbihub.com"
+bookCallUrl = "/contact/"
+loginUrl = "https://auth.rewbihub.com/"
+applyUrl = "/contact/"
+
+# Event popup. Flip showEventPopup = false to hide.
+showEventPopup = false
+eventPopupImage = "/images/events/foreclosures-and-auctions-the-investors-playbook-2026-05-12.webp"
+eventPopupLink  = "https://forms.gle/3MEu7AGMRzwCRLtc6"
+
+[social]
+facebook = "https://www.facebook.com/rewbihub"
+instagram = "https://www.instagram.com/rewbihub"
+linkedin = "https://www.linkedin.com/company/rewbihub"
+youtube = "https://www.youtube.com/@rewbihub"
+github = "https://www.github.com/rewbihub"
+
+[legal.terms]
+version = 1
+effective = "2026-11-15"
+
+[legal.privacy]
+version = 1
+effective = "2026-11-15"

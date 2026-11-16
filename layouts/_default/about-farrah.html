@@ -1,0 +1,65 @@
+{{ define "main" }}
+
+{{/* hero */}}
+<section class="rw-page-hero rw-bio-hero">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="MuiGrid-container MuiGrid-spacing-6 rw-bio-grid">
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-5">
+        <figure class="rw-portrait">
+          <img src="/images/farrah/headshot.webp" alt="" width="480" height="600" decoding="async" fetchpriority="high">
+        </figure>
+      </div>
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-7 rw-bio-body">
+        <h1 class="MuiTypography-h2">Farrah Ali</h1>
+        <p class="MuiTypography-body1 rw-page-hero-lede">Founder of REWBI and the instructor behind the course. She&rsquo;s an investor, an author, and a mom.</p>
+        <dl class="rw-facts">
+          <div class="rw-fact">
+            <dt class="MuiTypography-body2">Properties transacted</dt>
+            <dd class="MuiTypography-h4">100+</dd>
+          </div>
+          <div class="rw-fact">
+            <dt class="MuiTypography-body2">Author</dt>
+            <dd class="MuiTypography-subtitle1">WSJ best seller</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* prose */}}
+<section class="rw-section rw-section--flush-top">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="rw-prose">
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+
+{{/* gallery */}}
+<section class="rw-section rw-section--alt">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict "title" "Away from the spreadsheets") }}
+    <ul class="MuiGrid-container">
+      <li class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6">
+        <figure class="rw-photo">
+          <img src="/images/farrah/portrait-1.webp" alt="Farrah Ali at a property" width="600" height="600" loading="lazy" decoding="async">
+        </figure>
+      </li>
+      <li class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6">
+        <figure class="rw-photo">
+          <img src="/images/farrah/portrait-2.webp" alt="Farrah Ali" width="600" height="600" loading="lazy" decoding="async">
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{{/* cta */}}
+{{ partial "cta-band.html" (dict
+  "id" "farrah-cta"
+  "title" "Want to learn directly from her?"
+  "sub" "Each season the course and coaching program takes a limited group of students."
+  "actions" (slice (dict "href" "/contact/" "label" "Apply Now") (dict "href" "/course/" "label" "Explore the course" "variant" "outlined"))) }}
+
+{{ end }}

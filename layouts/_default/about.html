@@ -1,0 +1,45 @@
+{{ define "main" }}
+
+{{/* hero */}}
+{{ partial "page-hero.html" (dict
+  "title" "Real estate education for everyday people"
+  "lede" "A practical course built by someone who has done every step of it herself.") }}
+
+{{/* prose */}}
+<section class="rw-section rw-section--flush-top">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="rw-prose">
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+
+{{/* pillars */}}
+<section class="rw-section rw-section--alt">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    {{ partial "section-head.html" (dict "title" "What we stick to") }}
+    {{- $pillars := slice
+      (dict "t" "Practical first" "b" "Each module ends with something you do that week, like analyzing a deal, running comps, or writing an offer.")
+      (dict "t" "Honest about results" "b" "Real estate pays off when you put in the work. We tell you up front what that work involves, including the parts other courses leave out.")
+      (dict "t" "Built around a normal life" "b" "You don&rsquo;t need to quit your job, get a license, or have six figures saved. We assume you&rsquo;re starting with a full-time job and not much spare time.")
+      (dict "t" "Real people to ask" "b" "You set your own pace, and when you get stuck you talk to a person on our team instead of an auto-reply or a crowded chat server.")
+    }}
+    <ul class="rw-text-grid">
+      {{- range $pillars }}
+      <li>
+        <h3 class="MuiTypography-h5">{{ .t }}</h3>
+        <p class="MuiTypography-body1">{{ .b | safeHTML }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{/* cta */}}
+{{ partial "cta-band.html" (dict
+  "id" "about-cta"
+  "title" "See if it&rsquo;s a fit"
+  "sub" "Tell us about your goals and we&rsquo;ll get back to you within one business day."
+  "actions" (slice (dict "href" "/contact/" "label" "Apply Now") (dict "href" "/about-farrah/" "label" "Meet Farrah" "variant" "outlined"))) }}
+
+{{ end }}

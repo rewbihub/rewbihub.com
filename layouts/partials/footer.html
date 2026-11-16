@@ -1,0 +1,62 @@
+{{- $s := .Site.Params.social -}}
+{{- $social := slice
+  (dict "key" "facebook"  "label" "Facebook"  "url" $s.facebook)
+  (dict "key" "instagram" "label" "Instagram" "url" $s.instagram)
+  (dict "key" "linkedin"  "label" "LinkedIn"  "url" $s.linkedin)
+  (dict "key" "youtube"   "label" "YouTube"   "url" $s.youtube)
+-}}
+
+<footer class="rw-footer">
+  <span class="rw-footer-rule" aria-hidden="true"></span>
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="MuiGrid-container MuiGrid-spacing-6 rw-footer-grid">
+
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-4 rw-footer-brand">
+        <a href="/" class="rw-footer-logo" aria-label="REWBI home">
+          <img src="/brand-assets/logos/on-burgundy/logo-horizontal-on-burgundy.svg" alt="" width="220" height="51" decoding="async" loading="lazy">
+        </a>
+        <p class="MuiTypography-body2 rw-footer-mission">Practical real estate education for everyday people who want to build long-term wealth.</p>
+
+        <ul class="rw-footer-social" aria-label="REWBI on social media">
+          {{- range $item := $social }}
+          {{- if $item.url }}
+          {{- $icon := resources.Get (printf "icons/%s.svg" $item.key) }}
+          <li>
+            <a class="MuiIconButton-root MuiIconButton-colorInherit" href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" aria-label="REWBI on {{ $item.label }} (opens in new window)">
+              <span class="rw-social-icon" aria-hidden="true">{{ $icon.Content | safeHTML }}</span>
+            </a>
+          </li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-8">
+        <div class="MuiGrid-container MuiGrid-spacing-4">
+          {{- $cols := slice
+            (dict "id" "explore"   "title" "Explore"   "links" (slice (dict "href" "/" "label" "Home") (dict "href" "/about/" "label" "About REWBI") (dict "href" "/about-farrah/" "label" "About Farrah") (dict "href" "/course/" "label" "Course")))
+            (dict "id" "resources" "title" "Resources" "links" (slice (dict "href" "/events/" "label" "Upcoming Events") (dict "href" "/brand/" "label" "Brand") (dict "href" "/contact/?intent=question" "label" "Contact")))
+            (dict "id" "legal"     "title" "Legal"     "links" (slice (dict "href" "/terms/" "label" "Terms of Service") (dict "href" "/privacy/" "label" "Privacy Policy")))
+            (dict "id" "account"   "title" "Account"   "links" (slice (dict "href" .Site.Params.loginUrl "label" "Login" "rel" "noopener")))
+          }}
+          {{- range $cols }}
+          <nav class="MuiGrid-grid-xs-6 MuiGrid-grid-sm-6 MuiGrid-grid-md-3" aria-labelledby="ft-col-{{ .id }}">
+            <h2 class="MuiTypography-overline rw-footer-col-title" id="ft-col-{{ .id }}">{{ .title }}</h2>
+            <ul class="rw-footer-list">
+              {{- range .links }}
+              <li><a href="{{ .href }}" class="rw-footer-link"{{ with .rel }} rel="{{ . }}"{{ end }}>{{ .label }}</a></li>
+              {{- end }}
+            </ul>
+          </nav>
+          {{- end }}
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="MuiDivider-root rw-footer-divider">
+    <div class="rw-footer-bottom">
+      <p class="MuiTypography-caption">&copy; {{ now.Year }} Real Estate and Wealth Building Institute LLC. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

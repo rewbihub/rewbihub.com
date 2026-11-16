@@ -1,0 +1,6 @@
+<header class="rw-section-head{{ with .class }} {{ . }}{{ end }}">
+  <h2 class="MuiTypography-h3 rw-section-title"{{ with .id }} id="{{ . }}"{{ end }}>{{ .title | safeHTML }}</h2>
+  {{- with .lede }}
+  <p class="MuiTypography-body1 rw-section-lede">{{ . | safeHTML }}</p>
+  {{- end }}
+</header>

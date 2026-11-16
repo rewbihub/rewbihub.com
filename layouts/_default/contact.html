@@ -1,0 +1,183 @@
+{{ define "main" }}
+
+{{/* hero */}}
+{{ partial "page-hero.html" (dict
+  "title" "Apply or ask a question"
+  "lede" (.Content | plainify)) }}
+
+{{/* form */}}
+<section class="rw-section rw-section--flush-top">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="MuiGrid-container MuiGrid-spacing-6">
+
+      <aside class="MuiGrid-grid-xs-12 MuiGrid-grid-md-5 rw-contact-aside">
+
+
+        <h2 class="MuiTypography-h5">What happens next</h2>
+        <ol class="rw-stepper">
+          <li class="rw-stepper-step">
+            <span class="rw-stepper-icon" aria-hidden="true">1</span>
+            <div>
+              <p class="MuiTypography-subtitle1">You send a message</p>
+              <p class="MuiTypography-body1">Tell us about your goals and where you are now.</p>
+            </div>
+          </li>
+          <li class="rw-stepper-step">
+            <span class="rw-stepper-icon" aria-hidden="true">2</span>
+            <div>
+              <p class="MuiTypography-subtitle1">We review it</p>
+              <p class="MuiTypography-body1">Our admissions team reads every application personally.</p>
+            </div>
+          </li>
+          <li class="rw-stepper-step">
+            <span class="rw-stepper-icon" aria-hidden="true">3</span>
+            <div>
+              <p class="MuiTypography-subtitle1">We talk</p>
+              <p class="MuiTypography-body1">If it looks like a fit, we&rsquo;ll set up a call to go over the next steps.</p>
+            </div>
+          </li>
+        </ol>
+
+      </aside>
+
+      <div class="MuiGrid-grid-xs-12 MuiGrid-grid-md-7">
+        <form class="MuiPaper-root MuiPaper-outlined MuiPaper-rounded rw-form" id="applyForm" data-reason="apply" data-terms-version="{{ .Site.Params.legal.terms.version }}" data-privacy-version="{{ .Site.Params.legal.privacy.version }}" novalidate aria-describedby="formStatus" aria-labelledby="contact-heading">
+          <fieldset class="rw-reason">
+            <legend id="contact-heading" class="MuiTypography-h5">What can we help with?</legend>
+            <div class="rw-reason-options">
+              <label class="rw-reason-option" for="f-reason-apply">
+                <span class="MuiRadio-root"><input type="radio" id="f-reason-apply" name="reason" value="apply" checked></span>
+                <span class="rw-reason-text"><span class="MuiTypography-subtitle1">Apply for the course</span><span class="MuiTypography-body2 MuiTypography-colorTextSecondary">Tell us your goals and we&rsquo;ll see if it&rsquo;s a fit.</span></span>
+              </label>
+              <label class="rw-reason-option" for="f-reason-question">
+                <span class="MuiRadio-root"><input type="radio" id="f-reason-question" name="reason" value="question"></span>
+                <span class="rw-reason-text"><span class="MuiTypography-subtitle1">Ask a question</span><span class="MuiTypography-body2 MuiTypography-colorTextSecondary">About the course, coaching, or anything else.</span></span>
+              </label>
+              <label class="rw-reason-option" for="f-reason-events">
+                <span class="MuiRadio-root"><input type="radio" id="f-reason-events" name="reason" value="events"></span>
+                <span class="rw-reason-text"><span class="MuiTypography-subtitle1">Event updates</span><span class="MuiTypography-body2 MuiTypography-colorTextSecondary">Hear about upcoming workshops and webinars.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="MuiGrid-container MuiGrid-spacing-2">
+            <div class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6">
+              <div class="MuiFormControl-root MuiTextField-root">
+                <label for="f-first-name" class="MuiInputLabel-root">First name<span class="MuiFormLabel-asterisk" aria-hidden="true">*</span></label>
+                <div class="MuiInputBase-root MuiOutlinedInput-root">
+                  <input id="f-first-name" name="firstName" type="text" required aria-required="true"
+                         autocomplete="given-name" minlength="1" maxlength="50" placeholder=" " aria-describedby="f-first-name-error" data-error="Enter your first name."
+                         class="MuiInputBase-input MuiOutlinedInput-input">
+                  <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"></fieldset>
+                </div>
+                <p class="MuiFormHelperText-root rw-error-text" id="f-first-name-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+              </div>
+            </div>
+            <div class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6">
+              <div class="MuiFormControl-root MuiTextField-root">
+                <label for="f-last-name" class="MuiInputLabel-root">Last name<span class="MuiFormLabel-asterisk" aria-hidden="true">*</span></label>
+                <div class="MuiInputBase-root MuiOutlinedInput-root">
+                  <input id="f-last-name" name="lastName" type="text" required aria-required="true"
+                         autocomplete="family-name" minlength="1" maxlength="50" placeholder=" " aria-describedby="f-last-name-error" data-error="Enter your last name."
+                         class="MuiInputBase-input MuiOutlinedInput-input">
+                  <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"></fieldset>
+                </div>
+                <p class="MuiFormHelperText-root rw-error-text" id="f-last-name-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+              </div>
+            </div>
+            <div class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6">
+              <div class="MuiFormControl-root MuiTextField-root">
+                <label for="f-email" class="MuiInputLabel-root">Email<span class="MuiFormLabel-asterisk" aria-hidden="true">*</span></label>
+                <div class="MuiInputBase-root MuiOutlinedInput-root">
+                  <input id="f-email" name="email" type="email" required aria-required="true"
+                         autocomplete="email" inputmode="email" maxlength="254" placeholder=" " aria-describedby="f-email-error" data-error="Enter an email address like name@example.com."
+                         class="MuiInputBase-input MuiOutlinedInput-input">
+                  <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"></fieldset>
+                </div>
+                <p class="MuiFormHelperText-root rw-error-text" id="f-email-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+              </div>
+            </div>
+            <div class="MuiGrid-grid-xs-12 MuiGrid-grid-sm-6">
+              <div class="MuiFormControl-root MuiTextField-root">
+                <label for="f-phone" class="MuiInputLabel-root">Phone<span class="MuiFormLabel-asterisk rw-variant" data-reason="apply" aria-hidden="true">*</span><span class="MuiFormLabel-optional rw-variant" data-reason="question events">(optional)</span></label>
+                <div class="MuiInputBase-root MuiOutlinedInput-root">
+                  <input id="f-phone" name="phone" type="tel" required aria-required="true"
+                         autocomplete="tel" inputmode="tel" maxlength="32" placeholder=" " aria-describedby="f-phone-error" data-error="Enter a phone number we can reach you on."
+                         class="MuiInputBase-input MuiOutlinedInput-input">
+                  <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"></fieldset>
+                </div>
+                <p class="MuiFormHelperText-root rw-error-text" id="f-phone-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+              </div>
+            </div>
+            <div class="MuiGrid-grid-xs-12">
+              <div class="MuiFormControl-root MuiTextField-root">
+                <label for="f-goals" class="MuiInputLabel-root"><span class="rw-variant" data-reason="apply">Tell us about your goals</span><span class="rw-variant" data-reason="question">What&rsquo;s your question?</span><span class="rw-variant" data-reason="events">Anything you&rsquo;d like us to know?</span><span class="MuiFormLabel-asterisk rw-variant" data-reason="apply question" aria-hidden="true">*</span><span class="MuiFormLabel-optional rw-variant" data-reason="events">(optional)</span></label>
+                <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-multiline">
+                  <textarea id="f-goals" name="goals" rows="3" required aria-required="true"
+                            minlength="10" placeholder=" " aria-describedby="f-goals-error f-goals-help" data-error="Tell us a little more, at least 10 characters."
+                            class="MuiInputBase-input MuiOutlinedInput-input"></textarea>
+                  <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"></fieldset>
+                </div>
+                <p class="MuiFormHelperText-root rw-error-text" id="f-goals-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+                <p class="MuiFormHelperText-root" id="f-goals-help"><span class="rw-variant" data-reason="apply">Where you are now and what you want real estate to do for you. At least 10 characters.</span><span class="rw-variant" data-reason="question">At least 10 characters.</span><span class="rw-variant" data-reason="events">For example, the kinds of events you&rsquo;re interested in.</span></p>
+              </div>
+            </div>
+            <div class="MuiGrid-grid-xs-12">
+              <div class="MuiFormControl-root MuiTextField-root">
+                <label for="f-message" class="MuiInputLabel-root">Anything else we should know?<span class="MuiFormLabel-optional">(optional)</span></label>
+                <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-multiline">
+                  <textarea id="f-message" name="message" rows="4" placeholder=" "
+                            class="MuiInputBase-input MuiOutlinedInput-input"></textarea>
+                  <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"></fieldset>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rw-consents">
+            <label class="MuiFormControlLabel-root" for="f-sms-consent">
+              <span class="MuiCheckbox-root"><input id="f-sms-consent" name="smsConsent" type="checkbox" value="yes" aria-describedby="f-sms-consent-error" data-error="Tick this box so we can send you event updates."></span>
+              <span class="MuiFormControlLabel-label">Send me marketing emails and text messages from REWBI, such as promotions, event invitations, and reminders. Checking this box and submitting the form is my consent to receive them. It isn&rsquo;t required to contact you or to enroll. Reply STOP to stop texts or HELP for help, and use the unsubscribe link in any email. Message and data rates may apply, and how often you hear from us varies.</span>
+            </label>
+            <p class="MuiFormHelperText-root rw-error-text" id="f-sms-consent-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+
+            <label class="MuiFormControlLabel-root" for="f-terms-consent">
+              <span class="MuiCheckbox-root"><input id="f-terms-consent" name="termsConsent" type="checkbox" value="yes" required aria-required="true" aria-describedby="f-terms-consent-error" data-error="Please agree to the Terms of Service so we can reply."></span>
+              <span class="MuiFormControlLabel-label">I agree to the <a href="/terms/">Terms of Service</a> and have read the <a href="/privacy/">Privacy Policy</a>.<span class="MuiFormLabel-asterisk" aria-hidden="true">*</span></span>
+            </label>
+            <p class="MuiFormHelperText-root rw-error-text" id="f-terms-consent-error" hidden>{{ partial "mui/icon.html" (dict "name" "ErrorOutline") }}<span></span></p>
+          </div>
+
+          {{/* honeypot */}}
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-hp">Leave this field empty
+              <input id="f-hp" name="hp_x7f" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore>
+            </label>
+          </div>
+
+          <input type="hidden" id="f-loaded-at" name="loadedAt" value="">
+
+
+          <div class="rw-form-actions">
+            <div class="MuiAlert-root rw-form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true">
+              <span class="MuiAlert-icon">
+                {{ partial "mui/icon.html" (dict "name" "CheckCircleOutline" "class" "rw-icon-success") }}
+                {{ partial "mui/icon.html" (dict "name" "ErrorOutline" "class" "rw-icon-error") }}
+              </span>
+              <span class="MuiAlert-message" id="formStatusMsg"></span>
+            </div>
+            <button type="submit" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeLarge" id="formSubmit">
+              <span class="MuiButton-label"><span class="rw-variant" data-reason="apply">Send application</span><span class="rw-variant" data-reason="question">Send message</span><span class="rw-variant" data-reason="events">Get event updates</span></span>
+              <span class="MuiCircularProgress-root" aria-hidden="true"></span>
+              {{ partial "mui/icon.html" (dict "name" "Send" "class" "MuiButton-endIcon rw-send-icon") }}
+            </button>
+            <p class="MuiTypography-body2 MuiTypography-colorTextSecondary">We never sell your information or share it for advertising. We use it to reply to you, and we only send marketing if you checked the first box above.</p>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{{ end }}

@@ -1,0 +1,71 @@
+{{- $here := .RelPermalink -}}
+{{- $links := slice
+  (dict "href" "/about/"       "path" "/about/"        "label" "About REWBI")
+  (dict "href" "/about-farrah/" "path" "/about-farrah/" "label" "About Farrah")
+  (dict "href" "/course/"      "path" "/course/"       "label" "Course")
+  (dict "href" "/events/"      "path" "/events/"       "label" "Events")
+  (dict "href" "/contact/?intent=question" "path" "/contact/"      "label" "Contact")
+-}}
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="MuiAppBar-root MuiAppBar-positionSticky MuiAppBar-colorPrimary rw-appbar" id="nav">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="MuiToolbar-root rw-toolbar">
+
+      <a href="/" class="rw-appbar-brand" aria-label="REWBI, Real Estate and Wealth Building Institute, home">
+        <img src="/brand-assets/logos/on-burgundy/logo-horizontal-on-burgundy.svg" alt="" width="200" height="46" decoding="async">
+      </a>
+
+      <nav class="rw-appbar-nav" aria-label="Primary">
+        <ul class="rw-appbar-links">
+          {{- range $links }}
+          {{- $active := eq $here .path }}
+          <li><a href="{{ .href }}" class="MuiButton-root MuiButton-text MuiButton-colorInherit rw-appbar-link{{ if $active }} Mui-selected{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+        <a href="{{ .Site.Params.loginUrl }}" class="MuiButton-root MuiButton-outlined MuiButton-colorInherit MuiButton-sizeSmall rw-appbar-login" rel="noopener">Login</a>
+        <a href="{{ .Site.Params.bookCallUrl }}" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary rw-appbar-cta">Apply Now</a>
+      </nav>
+
+      <button class="MuiIconButton-root MuiIconButton-colorInherit rw-appbar-menu" id="navToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+        {{ partial "mui/icon.html" (dict "name" "Menu") }}
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<div class="MuiDrawer-root MuiModal-root" id="navDrawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="MuiBackdrop-root" id="navScrim"></div>
+  <div class="MuiPaper-root MuiDrawer-paper MuiDrawer-paperAnchorRight rw-drawer">
+
+    <div class="rw-drawer-head">
+      <img src="/brand-assets/icons/icon.svg" alt="" width="32" height="32" decoding="async">
+      <span class="MuiTypography-subtitle1">Menu</span>
+      <button class="MuiIconButton-root rw-drawer-close" id="navDrawerClose" type="button" aria-label="Close menu">
+        {{ partial "mui/icon.html" (dict "name" "Close") }}
+      </button>
+    </div>
+    <hr class="MuiDivider-root">
+
+    <nav aria-label="Primary">
+      <ul class="MuiList-root rw-drawer-list">
+        <li><a href="/" class="MuiListItemButton-root{{ if eq $here "/" }} Mui-selected{{ end }}"{{ if eq $here "/" }} aria-current="page"{{ end }}>Home</a></li>
+        {{- range $links }}
+        {{- $active := eq $here .path }}
+        <li><a href="{{ .href }}" class="MuiListItemButton-root{{ if $active }} Mui-selected{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+        <li><a href="{{ .Site.Params.loginUrl }}" class="MuiListItemButton-root" rel="noopener">
+          <span class="rw-grow">Login</span>{{ partial "mui/icon.html" (dict "name" "Login" "size" "small") }}
+        </a></li>
+      </ul>
+    </nav>
+
+    <div class="rw-drawer-foot">
+      <a href="{{ .Site.Params.bookCallUrl }}" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeLarge MuiButton-fullWidth">Apply Now</a>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<section class="rw-page-hero{{ with .class }} {{ . }}{{ end }}">
+  <div class="MuiContainer-root MuiContainer-maxWidthLg">
+    <div class="rw-page-hero-inner">
+      <h1 class="MuiTypography-h2 rw-page-hero-title">{{ .title | safeHTML }}</h1>
+      {{- with .lede }}
+      <p class="MuiTypography-body1 rw-page-hero-lede">{{ . | safeHTML }}</p>
+      {{- end }}
+      {{- with .meta }}
+      <p class="MuiTypography-body2 MuiTypography-colorTextSecondary rw-page-hero-meta">{{ . | safeHTML }}</p>
+      {{- end }}
+      {{- with .actions }}
+      <div class="MuiStack-root MuiStack-row rw-page-hero-actions">
+        {{- range . }}
+        {{- if eq .variant "outlined" }}
+        <a href="{{ .href }}" class="MuiButton-root MuiButton-outlined MuiButton-sizeLarge">{{ .label }}</a>
+        {{- else }}
+        <a href="{{ .href }}" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeLarge">{{ .label }}</a>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
